@@ -14,15 +14,27 @@ build_book:
     - mdbook build
   artifacts:
     paths:
-      - $MDBOOK_BUILD
-    expire_in: 1 week
+      - book
+    expire_in: 1 day
+    when: on_success
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+      artifacts: true
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+      artifacts: false
+    - when: always
+      artifacts: false
 
 pages:
   stage: deploy
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "main"'
   dependencies:
     - build_book
   script:
-    - mkdir .public
+    - mkdir -p .public
     - cp -r $MDBOOK_BUILD/* .public
   artifacts:
     paths:
