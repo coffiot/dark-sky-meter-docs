@@ -4,21 +4,21 @@ stages:
   - build
   - deploy
 
-before_script:
-  # Install mdbook
-  - cargo install mdbook
-
 test_build_wiki:
   stage: build
-  script:
-    - mdbook build
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  before_script:
+    - cargo install mdbook
+  script:
+    - mdbook build
 
 # pages:
 #   stage: deploy
 #   rules:
 #     - if: '$CI_COMMIT_REF_NAME == "main"'
+#   before_script:
+#     - cargo install mdbook
 #   script:
 #     - mdbook build -d public
 #   artifacts:
