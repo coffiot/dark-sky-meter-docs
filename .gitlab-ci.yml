@@ -15,13 +15,27 @@ test_build_wiki:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
+# pages:
+#   stage: deploy
+#   rules:
+#     - if: '$CI_COMMIT_REF_NAME == "main"'
+#   script:
+#     - mdbook build -d public
+#   artifacts:
+#     paths:
+#       - public
+#     expire_in: 1 day
+
 pages:
   stage: deploy
-  rules:
-    - if: '$CI_COMMIT_REF_NAME == "main"'
+  image: alpine:latest
   script:
-    - mdbook build -d public
+    - mkdir -p public
+    - echo "<!doctype><html><body><h1>Pages test</h1></body></html>" > public/index.html
   artifacts:
     paths:
       - public
     expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: on_success
