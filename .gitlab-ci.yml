@@ -8,36 +8,18 @@ before_script:
   # Install mdbook
   - cargo install mdbook
 
-build_book:
+test_build_wiki:
   stage: build
   script:
     - mdbook build
-  artifacts:
-    paths:
-      - book
-    expire_in: 1 day
-    when: on_success
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: always
-      artifacts: true
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-      artifacts: false
-    - when: always
-      artifacts: false
 
-pages:
+build_and_deploy_wiki:
   stage: deploy
   rules:
     - if: '$CI_COMMIT_REF_NAME == "main"'
-  dependencies:
-    - build_book
   script:
+    - mdbook build
     - mkdir -p .public
     - cp -r $MDBOOK_BUILD/* .public
-  artifacts:
-    paths:
-      - .public
-  only:
-    - main
