@@ -13,29 +13,19 @@ test_build_wiki:
   script:
     - mdbook build
 
-# pages:
-#   stage: deploy
-#   rules:
-#     - if: '$CI_COMMIT_REF_NAME == "main"'
-#   before_script:
-#     - cargo install mdbook
-#   script:
-#     - mdbook build -d public
-#   artifacts:
-#     paths:
-#       - public
-#     expire_in: 1 day
-
 pages:
+  image: rust:1.93
   stage: deploy
-  image: alpine:latest
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: on_success
+  before_script:
+    - rustup default stable || true
+    - cargo install mdbook --locked || true
   script:
-    - mkdir -p public
-    - echo "<!doctype><html><body><h1>Pages test</h1></body></html>" > public/index.html
+    - mdbook build -d public
+    - ls -la public
   artifacts:
     paths:
       - public
     expire_in: 1 day
-  rules:
-    - if: '$CI_COMMIT_REF_NAME == "main"'
-      when: on_success
