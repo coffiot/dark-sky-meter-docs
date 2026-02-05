@@ -20,9 +20,9 @@ build_and_deploy_wiki:
   rules:
     - if: '$CI_COMMIT_REF_NAME == "main"'
   script:
-    - mkdir -p .public
-    - mdbook build -d .public
+    - mkdir -p public
+    - mdbook build -d public
   artifacts:
     paths:
-      - .public
+      - public
     expire_in: 1 day
