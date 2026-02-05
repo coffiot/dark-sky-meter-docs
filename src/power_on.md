@@ -3,6 +3,6 @@ The device can be powered on/off with a reed switch that fits *inside* the enclo
 
 ![dark_sky_reed_switch.jpg](./assets/dark_sky_reed_switch.jpg)
 
-> :warning: **Warning**
+> ⚠️ **Warning**
 > 
 > If the device was not pre-configured by the manufacturer check ["How to configure"](#how-to-configure).

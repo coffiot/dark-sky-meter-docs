@@ -12,7 +12,7 @@
 
 5. Go to the configuration form. Check the details of each field [in the project README](https://gitlab.com/scrobotics/optical-makerspace/dark-sky-meter-fw/-/blob/master/README.md?ref_type=heads).
 
-> :information_source: **Info**
+> ℹ️ **Info**
 >
 > Depending on the board version, different fields may be available.
 

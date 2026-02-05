@@ -1,0 +1,6 @@
+[book]
+title = "Dark Sky Documentation"
+src = "src"
+
+[output.html]
+git-repository-url = "https://gitlab.com/scrobotics/optical-makerspace/dark-sky-meter-docs"
