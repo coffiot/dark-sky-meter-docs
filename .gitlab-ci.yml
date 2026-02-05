@@ -1,0 +1,31 @@
+image: rust:1.76
+
+stages:
+  - build
+  - deploy
+
+before_script:
+  # Install mdbook
+  - cargo install mdbook
+
+build_book:
+  stage: build
+  script:
+    - mdbook build
+  artifacts:
+    paths:
+      - $MDBOOK_BUILD
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  dependencies:
+    - build_book
+  script:
+    - mkdir .public
+    - cp -r $MDBOOK_BUILD/* .public
+  artifacts:
+    paths:
+      - .public
+  only:
+    - main
