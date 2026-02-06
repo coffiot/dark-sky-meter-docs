@@ -24,7 +24,6 @@ pages:
     - cargo install mdbook --locked || true
   script:
     - mdbook build -d public
-    - ls -la public
   artifacts:
     paths:
       - public
