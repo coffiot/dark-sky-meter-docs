@@ -1,4 +1,9 @@
 # How to configure
+> ℹ️ **Info**
+>
+> You can enter configuration mode by placing the device upside down and forcing a reset.  
+> If done using this method, skip steps 1 and 2.
+
 1. Open the enclosure by removing the 6 screws to access the board.
 ![dark_sky_screws.jpg](../assets/dark_sky_screws.jpg)
 
