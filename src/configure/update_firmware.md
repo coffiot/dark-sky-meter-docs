@@ -7,13 +7,13 @@
 1. Check ["How to configure"](./configure.md) section to enter configuration.
 2. Access the OTA page.
 
-![darksky_ota_config.png](./assets/darksky_ota_config.png)
+![darksky_ota_config.png](../assets/darksky_ota_config.png)
 
 3. Paste the firmware URL.
 4. Wait until it's done (it may take a couple of minutes).
 
 ## Wired (developers)
-1. Wire ALL the pins in the J1 connector to an USB-to-serial adapter. Check the wiring in ["How to debug"](#how-to-debug).
+1. Wire ALL the pins in the J1 connector to an USB-to-serial adapter. Check the wiring in ["How to debug"](../advanced.md#how-to-debug).
 2. Install [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/index.html).
 3. Erase the flash memory sections that contain the *old* image
 
