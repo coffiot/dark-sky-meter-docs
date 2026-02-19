@@ -11,3 +11,8 @@
 - [Advanced](advanced.md) 
 - [Sources](sources.md) 
 - [FAQ](faq.md)
+
+-----------
+
+- [Project README](dark-sky-meter-fw/README.md)
+- [CHANGELOG](dark-sky-meter-fw/CHANGELOG.md)

@@ -4,25 +4,30 @@
 
 Settings to use different sampling rates depending on day/night status. Sunrise/sunset is calculated based on the current time and the current device location.
 
-- Sample on daytime: if ticked, the device samples on day time.  
+- **Sample on daytime**: if ticked, the device samples on day time.  
   *Default: true.*
-- Daytime sampling period: seconds between two consecutive sampling loops at day.  
+- **Daytime sampling period**: seconds between two consecutive sampling loops at day.  
   *Default: 1800.*
 
-> ℹ️ **Info**
->
+> [!NOTE]
 > The sensor will send all the available measurements on the first wake up after sunrise and sunset.
 
 ## Device location
 
+> [!WARNING]
+> Since **firmware version `4.0.0`** device location is only available if relevant.
+
 Fixed device location coordinates which will be added to the payload.
 
-- Latitude: device's latitude, used to calculate sunrise/sunset.  
+- **Latitude**: device's latitude, used to calculate sunrise/sunset.  
   *Default: 42.23282.*
-- Longitude: device's longitude, used to calculate sunrise/sunset.  
+- **Longitude**: device's longitude, used to calculate sunrise/sunset.  
   *Default: -8.72264.*
 
 ## Light sensor calibration
+
+> [!WARNING]
+> Ligh sensor calibration is only available in **firmware version < `4.0.0`** 
 
 Parameters to calculate the calibrated light value for each channel (visible and infrared). These values are obtained by laboratories such as the [IAC](https://www.iac.es/). The result will be part of the payload according to the following formula:
 
@@ -34,50 +39,60 @@ let lux_visible = magnitude_instrumental_visible * calibration_slope_visible + c
 let magnitude_instrumental_infrared = -2.5 * f32::log10(ch_infrared_raw as f32);
 let lux_infrared = magnitude_instrumental_infrared * calibration_slope_infrared + calibration_offset_infrared;
 ```
-- Calibration offset.  
+- **Calibration offset**.  
   *Default: 0.0.*
-- Calibration slope.  
+- **Calibration slope**.
   *Default: 1.0.*
 
-> ℹ️ **Info**
->
+> [!NOTE]
 > During daylight, this sensor may return overflow values. The user can choose to reduce the sensor's gain during daytime to avoid this.
 
 ## External WiFi
 
 Credentials used to connect to user's WiFi and send the data to the Internet.
-- SSID
-- Password
+- **SSID**
+- **Password**
 
 ## Captive WiFi
 
 Credentials used to connect to configuration's WiFi AP.
-- SSID.  
+- **SSID**.  
   *Default: dark_sky.*
-- Password.  
+- **Password**.  
   *Default: dark_sky.*
 
 ## MQTT (available for WiFi and cellular version)
 
 Credentials to connect to the MQTT broker.
-- Server: broker URL.
-- Port: broker port.
-- User (empty for *no user*)
-- Password (empty for *no password*)
-- The MQTT topic prefix used by the device to send the measurements. The topic's format is `{mqtt_measurements_topic_prefix}/{device_wifi_mac}`.  
+- **Server**: broker URL.
+- **Port**: broker port.
+- **User**: MQTT user.  
+  *Default: no user*
+- **Password**: MQTT password.  
+  *Default: no password*
+- **Measurements topic prefix**: the MQTT topic prefix used by the device to send the measurements. The topic's format is `{mqtt_measurements_topic_prefix}/{device_wifi_mac}`.  
   *Default: "dark-sky/up".*
-- The MQTT topic prefix used by the device to send the diagnostics. The topic's format is `{mqtt_diagnostics_topic_prefix}/{device_wifi_mac}`.  
+- **Diagnostics topic prefix**: the MQTT topic prefix used by the device to send the diagnostics. The topic's format is `{mqtt_diagnostics_topic_prefix}/{device_wifi_mac}`.  
   *Default: "dark-sky/diag".*
+
+### TLS/SSL
+
+> [!WARNING]
+> Available since **firmware version `4.0.0`**
+
+- **Enable TLS/SSL**.  
+  *Default: false*
+- **CA Certificate** (PEM format): CA certificate to use in the communication.
 
 ## Modem (available for cellular version)
 
 Credentials to use the SIM card.
-- APN
-- User (empty for *no user*).
-- Password (empty for *no password*).
-- Region.  
+- **APN**
+- **User** (empty for *no user*).
+- **Password** (empty for *no password*).
+- **Region**.  
   *Default: Europe.*
-- Radio access technology.  
+- **Radio access technology**.  
   *Default: ltem.*
 
 ### Connectivity regions
@@ -94,12 +109,12 @@ Credentials to use the SIM card.
 ## LoRaWAN (avaiable for LoRaWAN version)
 
 Credentials to connect to a LoRaWAN server using OTAA activation mode.
-- DevEUI: 16 bits representing a hex number.  
+- **DevEUI**: 16 bits representing a hex number.  
   *Default: MAC address (ID) + FFFF at the end.*
-- AppEUI aka. JoinEUI: 16 bits representing a hex number.  
+- **AppEUI** aka. JoinEUI: 16 bits representing a hex number.  
   *Default: 0000000000000000.*
-- AppKey: 32 bits representing a hex number.
-- The frame port (fport) used by the device to send the measurements.  
+- **AppKey**: 32 bits representing a hex number.
+- **The frame port** (fport) used by the device to send the measurements.  
   *Default: 2.*
-- The frame port (fport) used by the device to send the diagnostics.  
+- **The frame port** (fport) used by the device to send the diagnostics.  
   *Default: 3.*

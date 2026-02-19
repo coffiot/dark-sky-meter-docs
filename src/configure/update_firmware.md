@@ -1,7 +1,6 @@
 # How to update the firmware
 ## Over-the-Air
-> ⚠️ **Warning**
-> 
+> [!WARNING]
 > Make sure the External WiFi credentials were properly configured. Check ["How to configure"](./configure.md).
 
 1. Check ["How to configure"](./configure.md) section to enter configuration.
