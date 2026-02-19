@@ -1,0 +1,3 @@
+[submodule "src/dark-sky-meter-fw"]
+	path = src/dark-sky-meter-fw
+	url = https://gitlab.com/scrobotics/optical-makerspace/dark-sky-meter-fw

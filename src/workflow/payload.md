@@ -16,6 +16,10 @@
 ## Data
 
 ### Version 0
+> [!IMPORTANT]
+> Used in firmware version < `4.0.0`
+
+
 ```json
 {
     "ts": 1696934921,   // Unix timestamp
@@ -52,15 +56,15 @@
         0.8472905,          // Relative humidity [Standard deviation]
         5311.8823           // Pressure [Standard deviation]
     ],
-    "loc": [            // Location
+    "loc": [            // Location (only sent when using GNSS devices)
         42.23282,           // Latitude
         -8.72264            // Longitude
     ],
-    "loc_sd": [         // Location [Standard deviation]
+    "loc_sd": [         // Location (only sent when using GNSS devices) [Standard deviation]
         0.014144407,        // Latitude [Standard deviation]
         0.014425586         // Longitude [Standard deviation]
     ],
-    "loc_tries": [      // Number of location tries (total, success)
+    "loc_tries": [      // Number of location tries (only sent when using GNSS devices)
         10,                 // Total location requests
         8                   // Locations acquired
     ],
@@ -68,6 +72,8 @@
 ```
 
 ### Version 1
+> [!IMPORTANT]
+> Used in firmware version >= `4.0.0`
 
 ```json
 {
@@ -102,13 +108,13 @@
         0.8472905,          // Relative humidity [Standard deviation]
         5311.8823           // Pressure [Standard deviation]
     ],
-    "loc": [
+    "loc": [            // Location (only sent when using GNSS devices)
         42.23282,           // Latitude
         -8.72264,           // Longitude
         0.014144407,        // Latitude [Standard deviation]
         0.014425586         // Longitude [Standard deviation]
     ],
-    "loc_tries": [      // Number of location tries (total, success)
+    "loc_tries": [      // Number of location tries (only sent when using GNSS devices)
         10,                 // Total location requests
         8                   // Locations acquired
     ]

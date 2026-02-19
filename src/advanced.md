@@ -7,12 +7,10 @@ The easiest way to debug any issue is to check the logs through the serial port.
 
 Connect GND, TX and RX to Dark Sky's J1 and set the baudrate of the serial monitor to **115200**.
 
-> ℹ️ **Info**
->
+> [!NOTE]
 > RX from one device should go to the TX of the other, and vice-versa. See diagram below.
 
-> ℹ️ **Info**
->
+> [!NOTE]
 > RTS and DTR are not necessary to read the logs. Use them when trying to flash a new firmware only.
 
 ![dark_sky_pinout_v4r0.png](./assets/dark_sky_pinout_v4r0.png)
@@ -35,8 +33,7 @@ esptool.py --baud 2000000 write_flash 0x0 manufacturing_test_full.bin
     * Fast beeps -> PASS
     * Slow beeps -> FAIL
 
-> ℹ️ **Info**
->
+> [!NOTE]
 > Details of the results can be accessed through serial console.
 
 ```
